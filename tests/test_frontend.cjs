@@ -144,5 +144,27 @@ vm.runInNewContext(script, {
     assert.equal(request.options.method, 'POST');
     assert.equal(JSON.parse(request.options.body).texto, app.texto.value);
   }
+  let finishAgent;
+  app.mensajeAgente.value = 'Analiza mi resena';
+  response = () => new Promise(resolve => {finishAgent=resolve;});
+  const pendingAgent = app.enviarAgente();
+  assert.equal(app.cargandoAgente.value, true);
+  const beforeDuplicate = requests.length;
+  await app.enviarAgente();
+  assert.equal(requests.length, beforeDuplicate);
+  finishAgent({ok:true,json:async()=>({id:'test',estado:'ok',ruta:'informacion',respuesta:'Comparte la resena',herramientas:[],llamadas_llm:1,cantidad_herramientas:0})});
+  await pendingAgent;
+  app.mensajeAgente.value = 'Producto roto';
+  response = () => ({ok:true,json:async()=>({id:'test2',estado:'ok',ruta:'analisis',respuesta:'Resultado',herramientas:[],llamadas_llm:2,cantidad_herramientas:1})});
+  await app.enviarAgente();
+  const secondRequest = JSON.parse(requests.at(-1).options.body);
+  assert.equal(secondRequest.historial.length, 2);
+  assert.equal(secondRequest.historial[0].contenido, 'Analiza mi resena');
+  assert.equal(secondRequest.historial[1].contenido, 'Comparte la resena');
+  app.mensajeAgente.value = 'Otro mensaje';
+  response = new Error('Network error');
+  await app.enviarAgente();
+  assert.ok(app.errorAgente.value);
+  assert.equal(app.cargandoAgente.value, false);
   console.log('OK: métricas reales, formatos, datos incompletos, orden de clases, errores, carga y flujo de reseñas con API simulada.');
 })().catch(error => {console.error(error);process.exitCode=1;});

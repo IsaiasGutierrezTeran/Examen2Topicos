@@ -69,16 +69,15 @@ def predecir(entrada: EntradaTexto):
 
     try:
         modelo = cargar_modelo()
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="El modelo todavía no está entrenado"
-        )
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="El modelo no está disponible") from error
 
     try:
         return predecir_sentimiento(entrada.texto, modelo=modelo)
     except (ValueError, TypeError) as error:
-        raise HTTPException(status_code=422, detail=str(error)) from error
+        raise HTTPException(status_code=422, detail="No se pudo procesar el texto") from error
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="El servicio de predicción no está disponible") from error
 
 
 

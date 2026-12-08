@@ -24,7 +24,8 @@ def registrar(registro):
 def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_herramienta, auditor=registrar):
     inicio = time.monotonic()
     resultado = {"id": str(uuid4()), "estado": "error", "ruta": None, "respuesta": "",
-                 "herramientas": [], "prediccion": None, "error": None}
+                 "herramientas": [], "prediccion": None, "error": None,
+                 "llamadas_llm": 0, "cantidad_herramientas": 0}
     llamadas = 0
     try:
         proveedor = proveedor_factory()
@@ -68,11 +69,15 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
         resultado["error"] = "error_interno"
         resultado["respuesta"] = "No se pudo completar la solicitud. Inténtalo más tarde."
     finally:
+        resultado["llamadas_llm"] = llamadas
+        resultado["cantidad_herramientas"] = len(resultado["herramientas"])
         registro = {"id": resultado["id"], "fecha": datetime.now(timezone.utc).isoformat(),
-                    "version": "0.1.0", "modelo": os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+                    "version": "0.1.0", "proveedor": "openai" if proveedor_factory is ProveedorOpenAI else "inyectado",
+                    "modalidad": "real" if proveedor_factory is ProveedorOpenAI else "simulada",
+                    "modelo": getattr(locals().get("proveedor"), "modelo", None),
                     "ruta": resultado["ruta"], "herramientas": resultado["herramientas"],
                     "entrada_sha256": hashlib.sha256(solicitud.mensaje.encode()).hexdigest(),
-                    "llamadas_llm": llamadas, "duracion_ms": round((time.monotonic()-inicio)*1000),
+                    "llamadas_llm": llamadas, "cantidad_herramientas": resultado["cantidad_herramientas"], "duracion_ms": round((time.monotonic()-inicio)*1000),
                     "estado": resultado["estado"], "error": resultado["error"]}
         try:
             auditor(registro)

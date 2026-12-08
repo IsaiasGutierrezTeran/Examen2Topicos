@@ -1,6 +1,9 @@
 ﻿"""Proveedor de lenguaje mediante la API Responses."""
 import json
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 import httpx
 from pydantic import BaseModel
@@ -12,8 +15,9 @@ class ErrorProveedor(Exception):
 
 class ProveedorOpenAI:
     def __init__(self):
+        load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
         self.clave = os.getenv("OPENAI_API_KEY", "")
-        self.modelo = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+        self.modelo = os.getenv("OPENAI_MODEL", "gpt-6-luna")
         try:
             self.timeout = float(os.getenv("AGENTE_TIMEOUT", "30"))
         except ValueError as error:
@@ -45,6 +49,8 @@ class ProveedorOpenAI:
             )
             respuesta.raise_for_status()
             contenido = respuesta.json()
+            if contenido.get("status") != "completed":
+                raise ValueError("Respuesta incompleta")
             textos = [parte["text"] for salida in contenido.get("output", [])
                       for parte in salida.get("content", []) if parte.get("type") == "output_text"]
             if len(textos) != 1:

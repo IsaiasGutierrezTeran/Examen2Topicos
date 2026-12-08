@@ -206,7 +206,7 @@
         <p style="white-space: pre-wrap">{{ turno.contenido }}</p>
         <template v-if="turno.detalle">
           <div v-if="turno.detalle.prediccion"><strong>Sentimiento: {{ turno.detalle.prediccion.sentimiento }}</strong><p v-for="(p, clase) in turno.detalle.prediccion.probabilidades" :key="clase">{{ clase }}: {{ porcentaje(p) }}</p></div>
-          <details><summary>Ver trazabilidad</summary><p>Estado: {{ turno.detalle.estado }} · Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><pre style="white-space: pre-wrap; overflow-wrap: anywhere">{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
+          <details><summary>Ver trazabilidad</summary><p>ID: {{ turno.detalle.id }} · Estado: {{ turno.detalle.estado }} · Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><p>Llamadas al LLM: {{ turno.detalle.llamadas_llm }} · Herramientas: {{ turno.detalle.cantidad_herramientas }} · Error: {{ turno.detalle.error || 'ninguno' }}</p><pre style="white-space: pre-wrap; overflow-wrap: anywhere">{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
         </template>
       </article>
     </section>
@@ -382,7 +382,7 @@ createApp({
     const cargandoAgente = ref(false);
     const errorAgente = ref("");
     const conversacionAgente = ref([]);
-    const ejemplosAgente = ["Analiza esta reseña: El producto llegó roto.", "¿Cómo deberáa responder a un cliente que recibió un producto defectuoso?", "Muéstrame las métricas del modelo."];
+    const ejemplosAgente = ["Analiza esta reseña: El producto llegó roto.", "¿Cómo debería responder a un cliente que recibió un producto defectuoso?", "Muéstrame las métricas del modelo."];
     async function enviarAgente() {
       const mensaje = mensajeAgente.value.trim();
       if (!mensaje || cargandoAgente.value) return;
