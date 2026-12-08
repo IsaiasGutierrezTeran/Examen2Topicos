@@ -24,7 +24,7 @@ En `.env`, completa `OPENAI_API_KEY` localmente; no compartas la clave ni la sub
 
 Abre http://127.0.0.1:8000/ para usar Vue y http://127.0.0.1:8000/docs para probar endpoints. `/predecir`, `/preprocesar`, `/metricas` y `/experimentos` mantienen los servicios anteriores. El endpoint `/agente` recibe `mensaje` y un historial opcional de hasta seis mensajes; devuelve ID, estado, ruta, respuesta, resultados, contadores y errores controlados.
 
-Las instrucciones de instalación se están comprobando con un entorno independiente; consulta [auditoría](docs/auditoria_final.md) para el resultado y límites concretos. El pipeline serializado proviene del repositorio original; no cargues archivos Joblib de fuentes no confiables.
+Las instrucciones de instalación se comprobaron con un clon local limpio; consulta [auditoría](docs/auditoria_final.md) para el resultado y límites concretos. El pipeline serializado proviene del repositorio original; no cargues archivos Joblib de fuentes no confiables.
 
 ## Pruebas y demostración
 

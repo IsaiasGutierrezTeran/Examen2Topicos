@@ -52,13 +52,13 @@ Los resultados anteriores (43 aprobadas, 2 omitidas) son históricos; esta audit
 
 ## Entorno independiente
 
-Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el archivo del proyecto en dos etapas, porque se añadió `python-dotenv` durante la auditoría. En ese entorno la regresión terminó con 53 aprobadas y 2 omitidas, y `TestClient` obtuvo 200 en `/health`, `/` y `/predecir`. Detalles y comandos: [entorno-independiente.md](evidencias/entorno-independiente.md). No se ensayó un clon nuevo con el archivo definitivo en una sola instalación; por ello la reproducibilidad desde un clon limpio permanece parcial.
+Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el archivo del proyecto en dos etapas, porque se añadió `python-dotenv` durante la auditoría. En ese entorno la regresión terminó con 53 aprobadas y 2 omitidas, y `TestClient` obtuvo 200 en `/health`, `/` y `/predecir`. Detalles y comandos: [entorno-independiente.md](evidencias/entorno-independiente.md). En ese momento no se había ensayado un clon nuevo con el archivo definitivo; la comprobación posterior se documenta en la sección de instalación final.
 
 ## Cierre de pruebas reales
 
-El 8 de diciembre de 2026, los cinco casos se ejecutaron con OpenAI real y entradas sintéticas. CP-01 y la continuación de CP-03 usaron el pipeline original; CP-02 consultó métricas reales; CP-03 y CP-04 no ejecutaron herramientas; CP-05 inyectó únicamente el fallo de la herramienta. La [matriz actualizada](matriz_pruebas.md) y [registros reales](evidencias/escenarios_reales.jsonl) sustituyen las menciones anteriores que indicaban que faltaba la llamada real. El clasificador respondió normalmente después de CP-05. La regresión final fue de 63 aprobadas y 2 omitidas. Sigue pendiente la comprobación visual y la instalación desde un clon nuevo con el archivo final.
+El 8 de diciembre de 2026, los cinco casos se ejecutaron con OpenAI real y entradas sintéticas. CP-01 y la continuación de CP-03 usaron el pipeline original; CP-02 consultó métricas reales; CP-03 y CP-04 no ejecutaron herramientas; CP-05 inyectó únicamente el fallo de la herramienta. La [matriz actualizada](matriz_pruebas.md) y [registros reales](evidencias/escenarios_reales.jsonl) sustituyen las menciones anteriores que indicaban que faltaba la llamada real. El clasificador respondió normalmente después de CP-05. La regresión final fue de 63 aprobadas y 2 omitidas. La comprobación visual y la instalación desde un clon local limpio se documentan en las secciones posteriores.
 
-La interfaz se comprobó visualmente en escritorio y móvil emulado; en móvil se realizó además una solicitud real con predicción y trazabilidad. [Evidencia](evidencias/interfaz-visual.md). La instalación desde un clon nuevo sigue pendiente hasta completar la prueba correspondiente.
+La interfaz se comprobó visualmente en escritorio y móvil emulado; en móvil se realizó además una solicitud real con predicción y trazabilidad. [Evidencia](evidencias/interfaz-visual.md). La instalación posterior desde un clon local limpio se describe al final de este documento.
 
 ## Matriz actual de cierre
 
