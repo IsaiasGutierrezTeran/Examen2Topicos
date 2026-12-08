@@ -12,6 +12,6 @@ Evidencias existentes: `docs/evidencias/escenarios_simulados.jsonl`. Los cinco r
 
 La prueba `test_equivalencia_cuatro_rutas` compara endpoint, servicio, herramienta y agente con el mismo pipeline; el LLM es un doble. `test_continuacion_y_limites` y la prueba JavaScript verifican transporte del historial con dobles. `test_inyeccion_no_ejecuta_herramienta_desconocida` verifica que una entrada adversarial solo alcanza la herramienta permitida en ese escenario simulado; no demuestra inmunidad general a inyección.
 
-El 8 de diciembre de 2026, `.venv\Scripts\python.exe -m pytest tests/ -q -rs` registró 49 aprobadas y 2 omitidas. Ambas requieren un modelo experimental aislado de la reproducción histórica de Kelly, ajeno al pipeline productivo versionado. La prueba JavaScript pasó. La salida se conserva en `docs/evidencias/pytest-auditoria.txt`.
+El 8 de diciembre de 2026, `.venv\Scripts\python.exe -m pytest tests/ -q -rs` registró 53 aprobadas y 2 omitidas. Ambas requieren un modelo experimental aislado de la reproducción histórica de Kelly, ajeno al pipeline productivo versionado. La prueba JavaScript pasó. La salida se conserva en `docs/evidencias/pytest-auditoria.txt`.
 
 Con una clave local y autorización para el costo, `python -m scripts.demostracion_real` intenta los cinco casos y la continuación de CP-03; CP-05 inyecta un fallo. El archivo de evidencia real solo se crea tras las llamadas. Se deben revisar rutas, salidas y estados antes de calificarlos: el script no asume que una respuesta del LLM sea correcta.

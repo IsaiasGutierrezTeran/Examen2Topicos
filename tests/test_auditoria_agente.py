@@ -83,3 +83,26 @@ def test_fallo_y_recuperacion():
     bueno = ejecutar(solicitud, proveedor_factory=RouterSimulado, herramienta=lambda n, a: {'sentimiento': 'negativo', 'probabilidades': {'negativo': 1.0}}, auditor=lambda _: None)
     assert malo['error'] == 'herramienta_no_disponible' and malo['prediccion'] is None
     assert bueno['estado'] == 'ok' and bueno['prediccion'] is not None
+
+@pytest.mark.parametrize('contenido', [
+    {'status': 'incomplete', 'output': []},
+    {'status': 'completed', 'output': [{'content': [{'type': 'refusal', 'refusal': 'rechazado'}]}]},
+    {'status': 'completed', 'output': [{'content': [{'type': 'output_text', 'text': '{"ruta":"shell","resena":"","pregunta":""}'}]}]},
+])
+def test_proveedor_rechaza_respuesta_invalida(monkeypatch, contenido):
+    monkeypatch.setenv('OPENAI_API_KEY', 'clave-de-prueba')
+    def post(url, **kwargs):
+        return httpx.Response(200, request=httpx.Request('POST', url), json=contenido)
+    monkeypatch.setattr(httpx, 'post', post)
+    with pytest.raises(ErrorProveedor):
+        ProveedorOpenAI().estructurado('instrucciones', {}, Decision)
+
+
+def test_error_carga_modelo_no_filtra_detalles(monkeypatch):
+    from api import main
+    def fallo():
+        raise OSError('detalle interno privado')
+    monkeypatch.setattr(main, 'cargar_modelo', fallo)
+    response = TestClient(app).post('/predecir', json={'texto': 'Producto roto'})
+    assert response.status_code == 503
+    assert 'detalle interno privado' not in response.text

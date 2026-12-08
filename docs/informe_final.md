@@ -18,7 +18,7 @@ Se validan mensajes, historial, rutas y argumentos; se limita el flujo a dos lla
 
 ## Pruebas y limitaciones
 
-La [matriz](matriz_pruebas.md) documenta los cinco casos. El 8 de diciembre de 2026 se registraron 49 pruebas Python aprobadas y 2 omitidas por el artefacto experimental aislado de Kelly, además de la prueba JavaScript aprobada. El pipeline productivo se comparó mediante endpoint, servicio, herramienta y agente con router simulado.
+La [matriz](matriz_pruebas.md) documenta los cinco casos. El 8 de diciembre de 2026 se registraron 53 pruebas Python aprobadas y 2 omitidas por el artefacto experimental aislado de Kelly, además de la prueba JavaScript aprobada. El pipeline productivo se comparó mediante endpoint, servicio, herramienta y agente con router simulado.
 
 No hubo una llamada real a OpenAI en esta auditoría porque no se dispone de una clave configurada. Por ello la decisión real del proveedor y la demostración integral de los patrones permanecen pendientes. Los cinco registros anteriores son simulaciones de proveedor, aunque el pipeline y las métricas se utilizaron realmente en los casos indicados. La salida de un LLM puede variar. Para la prueba real existe `scripts/demostracion_real.py`; requiere autorización y puede generar costo.
 
