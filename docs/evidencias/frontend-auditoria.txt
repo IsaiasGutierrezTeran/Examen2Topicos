@@ -1,0 +1,10 @@
+OK: métricas reales, formatos, datos incompletos, orden de clases, errores, carga y flujo de reseñas con API simulada.
+✔ tests\test_frontend.cjs (252.2893ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.0778
