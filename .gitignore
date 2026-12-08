@@ -34,3 +34,5 @@ resultados_finales_kelly*/analisis_errores.csv
 !.env.example
 
 logs/
+
+.venv-auditoria/
