@@ -20,7 +20,7 @@ Se validan mensajes, historial, rutas y argumentos; cada solicitud se limita a d
 
 El 8 de diciembre de 2026 se verificaron los cinco escenarios con OpenAI real: predicción, métricas, aclaración y continuación, fuera de alcance y fallo controlado. En CP-05 solo el fallo de la herramienta fue inyectado; el LLM fue real. La [matriz](matriz_pruebas.md) y el [registro real](evidencias/escenarios_reales.jsonl) contienen entradas y resultados. El flujo de CP-01 utilizó la clasificación original y generó recomendaciones. Las salidas del LLM pueden variar.
 
-La regresión final registró 63 pruebas Python aprobadas y 2 omitidas, además de la prueba JavaScript aprobada. Las omisiones requieren un artefacto experimental aislado de Kelly, ajeno al pipeline productivo. La prueba JavaScript usa dobles; la revisión visual separada se documenta en evidencias/interfaz-visual.md. La instalación se comprobó en un entorno independiente inicialmente vacío en dos pasos; queda pendiente repetirla íntegramente desde un clon nuevo con el archivo final.
+La regresión final registró 63 pruebas Python aprobadas y 2 omitidas, además de la prueba JavaScript aprobada. Las omisiones requieren un artefacto experimental aislado de Kelly, ajeno al pipeline productivo. La prueba JavaScript usa dobles; la revisión visual separada se documenta en evidencias/interfaz-visual.md. La instalación se comprobó también en una sola ejecución desde un clon local limpio: pasaron 63 pruebas y el servidor respondió. No garantiza el resultado en otros entornos; véase evidencias/clon-limpio.md.
 
 ## Conclusión y uso de IA
 

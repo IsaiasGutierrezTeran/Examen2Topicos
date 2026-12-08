@@ -69,7 +69,11 @@ La interfaz se comprobó visualmente en escritorio y móvil emulado; en móvil s
 | Decisión de LLM y patrones | Completo para los escenarios probados | Rutas seleccionadas por OpenAI real, herramientas y especialistas registrados en la matriz |
 | Validaciones y control de errores | Completo para los casos probados | 63 pruebas aprobadas, error inyectado en CP-05 y recuperación del clasificador |
 | Cinco casos | Completo con límites declarados | LLM real en todos; el fallo de herramienta de CP-05 es inyectado |
-| Instalación desde clon nuevo | En verificación | Se está ensayando una instalación independiente a partir de un clon del commit final |
+| Instalación desde clon local limpio | Completo para el entorno probado | Instalación, 63 pruebas y servidor verificados; límites en evidencias/clon-limpio.md |
 | Documentación y defensa | Completo como material | Informe, diagramas y guion; falta ensayo personal del estudiante |
 | Historial original | Completo para ascendencia local | Etiqueta y commit base conservados |
 | Seguridad para publicar | Revisión parcial | `.env` excluido y búsqueda de patrones sin coincidencias; no garantiza ausencia de datos sensibles en binarios |
+
+## Instalación final desde clon independiente
+
+La instalación en una sola ejecución desde un clon local limpio se completó correctamente. El clon registró 63 pruebas aprobadas, 2 omitidas y la prueba JavaScript aprobada; el servidor del clon respondió en `/health`, `/` y `/predecir`. Los comandos y límites de la comprobación constan en [clon-limpio.md](evidencias/clon-limpio.md). El clon se creó en esta máquina desde el repositorio local y no garantiza el resultado en otros entornos.

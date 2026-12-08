@@ -44,7 +44,7 @@ Si aparece «servicio de lenguaje no disponible», verifica la clave y acceso al
 
 Se utilizó Codex como asistente en auditoría, programación, pruebas y documentación. El estudiante debe revisar y poder explicar el trabajo y sus resultados.
 
-La instalación también se ensayó en un entorno independiente inicialmente vacío en dos pasos; la regresión y tres endpoints respondieron correctamente. Falta comprobar el procedimiento completo desde un clon nuevo con el archivo de requisitos definitivo. Véase [evidencia del entorno](docs/evidencias/entorno-independiente.md).
+La instalación también se ensayó en un entorno independiente inicialmente vacío en dos pasos; la regresión y tres endpoints respondieron correctamente. Posteriormente se comprobó también desde un clon local limpio con el archivo de requisitos definitivo. Véase [evidencia del entorno](docs/evidencias/entorno-independiente.md).
 
 ### Diagnóstico del proveedor
 
@@ -56,6 +56,8 @@ En la prueba controlada del 8 de diciembre de 2026, OpenAI respondió HTTP 401 `
 
 ## Resultados de cierre
 
-Los cinco casos se ejecutaron con OpenAI real y entradas sintéticas; CP-05 usa un fallo de herramienta inyectado. Consulta la [matriz de resultados](docs/matriz_pruebas.md) y [registros reales](docs/evidencias/escenarios_reales.jsonl). La regresión final obtuvo 63 pruebas Python aprobadas, 2 omitidas y una prueba JavaScript aprobada. Queda pendiente la instalación en una sola ejecución desde un clon nuevo.
+Los cinco casos se ejecutaron con OpenAI real y entradas sintéticas; CP-05 usa un fallo de herramienta inyectado. Consulta la [matriz de resultados](docs/matriz_pruebas.md) y [registros reales](docs/evidencias/escenarios_reales.jsonl). La regresión final obtuvo 63 pruebas Python aprobadas, 2 omitidas y una prueba JavaScript aprobada. La instalación desde un clon local limpio se verificó en esta máquina; los detalles figuran más abajo.
 
 La revisión visual incluyó la vista inicial en escritorio y móvil emulado, y un envío real con respuesta, predicción y trazabilidad en móvil. Véase [evidencia visual](docs/evidencias/interfaz-visual.md).
+
+La instalación desde un clon local limpio se verificó en una sola ejecución; las pruebas y el servidor del clon funcionaron. Consulta [clon limpio](docs/evidencias/clon-limpio.md) para las condiciones y límites.
