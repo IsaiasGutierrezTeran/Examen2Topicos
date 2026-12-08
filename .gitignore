@@ -30,3 +30,5 @@ resultados_finales_kelly/analisis_errores.csv
 artifacts_finales_kelly*/
 resultados_finales_kelly*/*local.csv
 resultados_finales_kelly*/analisis_errores.csv
+
+!.env.example
