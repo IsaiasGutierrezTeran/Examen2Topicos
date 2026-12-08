@@ -9,6 +9,7 @@ import joblib
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from api.agente import router as agente_router
 from src.nlp.preprocesamiento import procesar_texto
 from src.models.servicio_modelo import predecir_sentimiento
 
@@ -23,6 +24,9 @@ app = FastAPI(
     description="API de clasificación de reseñas mediante NLP",
     version="1.0.0",
 )
+
+
+app.include_router(agente_router)
 
 
 class EntradaTexto(BaseModel):
