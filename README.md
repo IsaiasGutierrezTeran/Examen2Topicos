@@ -1,4 +1,4 @@
-﻿# OpinIA Agent
+# OpinIA Agent
 
 OpinIA Agent amplía OpinIA, aplicación de análisis de sentimientos de reseñas en español. Isaías Gutierrez Teran desarrolla el segundo parcial; OpinIA fue creado por Isaías y Kelly Mendoza. Base: [Proyecto_Topicos](https://github.com/IsaiasGutierrezTeran/Proyecto_Topicos), etiqueta `entrega-final`, commit `dca26d2f95e0ede66693e4cfdc168e26cdc5f25a`. El historial original se conserva.
 
@@ -40,7 +40,7 @@ Ejemplos: «Analiza esta reseña: el producto llegó roto», «¿Cuál es el F1-
 
 ## Diagnóstico
 
-Si aparece «servicio de lenguaje no disponible», verifica la clave y acceso al modelo sin compartir secretos, la conexión y el tiempo límite. Si falla el modelo, instala las versiones declaradas y el paquete español de spaCy, y comprueba `artifacts/pipeline.joblib`. Si no carga Vue, comprueba el acceso al CDN. La prueba real del LLM y sus cinco rutas permanece pendiente hasta obtener evidencia; las pruebas con dobles no la sustituyen.
+Si aparece «servicio de lenguaje no disponible», verifica la clave y acceso al modelo sin compartir secretos, la conexión y el tiempo límite. Si falla el modelo, instala las versiones declaradas y el paquete español de spaCy, y comprueba `artifacts/pipeline.joblib`. Si no carga Vue, comprueba el acceso al CDN. Los cinco casos cuentan con evidencia real; las pruebas con dobles se identifican por separado.
 
 Se utilizó Codex como asistente en auditoría, programación, pruebas y documentación. El estudiante debe revisar y poder explicar el trabajo y sus resultados.
 
@@ -52,4 +52,8 @@ El archivo debe estar en `C:\proycto2topicos\.env` para esta instalación local.
 
 El panel de trazabilidad distingue `clave_no_configurada`, `configuracion_invalida`, `autenticacion` (HTTP 401), `permisos` (403), `modelo_no_disponible` (404), `cuota_o_saldo` (429 con código de cuota reconocido), `limite_solicitudes` (otros 429), `solicitud_invalida` (400), `proveedor_error` (5xx), `tiempo_agotado`, `conexion` y `respuesta_invalida`. Un HTTP 400 no identifica por sí solo si el problema es el esquema o algún otro argumento. Los registros incluyen solo la categoría y el estado HTTP, no la clave ni el mensaje del proveedor. El servicio utiliza `httpx` directamente, no el SDK de OpenAI.
 
-En la prueba controlada del 8 de diciembre de 2026, OpenAI respondió HTTP 401 `invalid_api_key`; por tanto, la clave de ese momento fue rechazada. Esa respuesta no permite concluir nada sobre el saldo ni el acceso al modelo. Sustituye la clave localmente y repite la prueba real autorizada antes de declarar funcional el agente.
+En la prueba controlada del 8 de diciembre de 2026, OpenAI respondió HTTP 401 `invalid_api_key`; por tanto, la clave de ese momento fue rechazada. Esa respuesta no permite concluir nada sobre el saldo ni el acceso al modelo. Se sustituyó la clave posteriormente y la prueba real de los cinco casos se completó correctamente; el valor de la clave no se registra.
+
+## Resultados de cierre
+
+Los cinco casos se ejecutaron con OpenAI real y entradas sintéticas; CP-05 usa un fallo de herramienta inyectado. Consulta la [matriz de resultados](docs/matriz_pruebas.md) y [registros reales](docs/evidencias/escenarios_reales.jsonl). La regresión final obtuvo 63 pruebas Python aprobadas, 2 omitidas y una prueba JavaScript aprobada. Quedan pendientes la revisión visual en navegador y la instalación en una sola ejecución desde un clon nuevo.

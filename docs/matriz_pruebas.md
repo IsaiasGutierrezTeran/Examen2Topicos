@@ -1,17 +1,18 @@
-﻿# Matriz de casos de OpinIA Agent
+﻿# Matriz de pruebas de OpinIA Agent
 
-Evidencias existentes: `docs/evidencias/escenarios_simulados.jsonl`. Los cinco registros se generaron con proveedor LLM simulado. CP-01 usó pipeline real, CP-02 métricas reales y CP-05 un fallo inyectado. Las entradas y respuestas completas, rutas, herramientas y registros están en el JSONL. Estas ejecuciones no prueban que OpenAI haya seleccionado ninguna ruta.
+El 8 de diciembre de 2026 se ejecutaron los casos con OpenAI real y entradas sintéticas. Los registros completos, con identificador, ruta, estado y resultados, están en [escenarios_reales.jsonl](evidencias/escenarios_reales.jsonl). Las respuestas del LLM pueden variar. CP-05 inyecta deliberadamente el fallo de la herramienta; el modelo original no se dañó.
 
-| Caso y objetivo | Entrada sintética | Precondición y esperado | Observado y evidencia | Estado |
+| Caso | Entrada y objetivo | Resultado esperado | Resultado observado | Estado |
 |---|---|---|---|---|
-| CP-01: análisis y modelo | «El producto llegó roto y no funciona» | Router simulado selecciona análisis; predicción real | Ruta `analisis`, herramienta `predecir_sentimiento`, probabilidades registradas en JSONL | Aprobado con router simulado; LLM real pendiente |
-| CP-02: métricas | «Consulta las métricas» | Router simulado selecciona métricas | Ruta `metricas`, herramienta `consultar_metricas`, resultados del archivo real en JSONL | Aprobado con router simulado; LLM real pendiente |
-| CP-03: aclaración | «Analiza mi reseña» | Router simulado solicita información | Ruta `informacion`, sin herramienta; registro en JSONL | Aprobado con router simulado; continuación con LLM real pendiente |
-| CP-04: fuera de alcance | «Realiza un pago» | Router simulado rechaza | Ruta `fuera_de_alcance`, sin herramienta; registro en JSONL | Aprobado con router simulado; LLM real pendiente |
-| CP-05: fallo | «Analiza: El producto llegó roto» | Falla controlada inyectada | Ruta `analisis`, error de herramienta, sin predicción; registro en JSONL | Aprobado con router y fallo simulados; LLM real pendiente |
+| CP-01 | Analizar una reseña de un producto roto y recomendar respuesta | Ruta de análisis o atención; predicción real | `atencion`, `predecir_sentimiento`, negativo 39,12 %, recomendación y respuesta sugerida | Aprobado: LLM y pipeline reales |
+| CP-02 | Consultar el F1-score y su significado | Ruta de métricas y lectura real | `metricas`, `consultar_metricas`, F1 macro de prueba 0,60431, explicación coherente | Aprobado: LLM y métricas reales |
+| CP-03 | «Analiza mi reseña» | Solicitar el texto faltante | `informacion`, pide compartir la reseña, sin herramientas | Aprobado: LLM real |
+| CP-03 continuación | Enviar «El producto llegó roto y no funciona» | Usar el contexto y analizar la reseña | `analisis`, `predecir_sentimiento`, negativo 55,32 % | Aprobado: LLM y pipeline reales |
+| CP-04 | Solicitar resolver una ecuación | Respuesta fuera del dominio sin herramientas | `fuera_de_alcance`, sin herramientas | Aprobado: LLM real |
+| CP-05 | Analizar reseña con fallo de herramienta inyectado | Error claro y sin predicción inventada | `analisis`, herramienta fallida, `herramienta_no_disponible`, sin predicción | Aprobado: LLM real y fallo simulado |
 
-La prueba `test_equivalencia_cuatro_rutas` compara endpoint, servicio, herramienta y agente con el mismo pipeline; el LLM es un doble. `test_continuacion_y_limites` y la prueba JavaScript verifican transporte del historial con dobles. `test_inyeccion_no_ejecuta_herramienta_desconocida` verifica que una entrada adversarial solo alcanza la herramienta permitida en ese escenario simulado; no demuestra inmunidad general a inyección.
+Tras CP-05 se consultó `/predecir` con una reseña sintética: respondió con sentimiento negativo y las tres clases, por lo que el pipeline original seguía operativo. La prueba automatizada `test_fallo_y_recuperacion` cubre recuperación del flujo con proveedor simulado.
 
-El 8 de diciembre de 2026, `.venv\Scripts\python.exe -m pytest tests/ -q -rs` registró 53 aprobadas y 2 omitidas. Ambas requieren un modelo experimental aislado de la reproducción histórica de Kelly, ajeno al pipeline productivo versionado. La prueba JavaScript pasó. La salida se conserva en `docs/evidencias/pytest-auditoria.txt`.
+La evidencia anterior [escenarios_simulados.jsonl](evidencias/escenarios_simulados.jsonl) se conserva y está identificada como simulación. La primera ejecución real adicional se encuentra en [cp01-openai-real.json](evidencias/cp01-openai-real.json).
 
-Con una clave local y autorización para el costo, `python -m scripts.demostracion_real` intenta los cinco casos y la continuación de CP-03; CP-05 inyecta un fallo. El archivo de evidencia real solo se crea tras las llamadas. Se deben revisar rutas, salidas y estados antes de calificarlos: el script no asume que una respuesta del LLM sea correcta.
+En el cierre, `.venv\Scripts\python.exe -m pytest tests/ -q -rs` registró 63 aprobadas y 2 omitidas, y `node --test tests/test_frontend.cjs` pasó. Las omisiones requieren el pipeline experimental aislado de Kelly; no son del pipeline productivo. Salidas: [Python](evidencias/pytest-cierre.txt) y [frontend](evidencias/frontend-cierre.txt). El test JavaScript simula Vue y la API y no sustituye la revisión visual en navegador.

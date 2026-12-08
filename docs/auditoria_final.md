@@ -1,4 +1,4 @@
-﻿# Auditoría final de OpinIA Agent
+# Auditoría final de OpinIA Agent
 
 ## Línea base de la auditoría
 
@@ -33,9 +33,9 @@ Los resultados anteriores (43 aprobadas, 2 omitidas) son históricos; esta audit
 - `test_equivalencia_cuatro_rutas` comparó la misma reseña a través de endpoint, servicio, herramienta y agente con router simulado; los resultados coincidieron. Se comprobaron clases y probabilidades. Se añadieron pruebas de límites, inyección con doble, fallo y recuperación, y formato del proveedor con HTTP simulado.
 - La regresión en `.venv` produjo 53 aprobadas y 2 omitidas, con dos advertencias. Las omisiones requieren reproducir un pipeline experimental aislado del primer parcial; no son necesarias para cargar el pipeline productivo, pero siguen sin verificarse. `node --test tests/test_frontend.cjs` pasó.
 - Una búsqueda por patrones de claves OpenAI, GitHub, AWS y cabeceras de claves privadas no encontró coincidencias en archivos de texto versionados ni parches históricos. Esta búsqueda es parcial, no analiza semántica ni garantiza ausencia de secretos en binarios. Por eso no se certifica todo el historial como seguro para un bundle compartible.
-- No se ejecutó una llamada real a OpenAI: no hay clave configurada. `scripts/demostracion_real.py` está preparado para ejecutarse localmente después de configurar `.env` y autorizar el costo. No existe evidencia real fabricada.
+- En esta etapa inicial no se había ejecutado una llamada real a OpenAI porque no había clave configurada. `scripts/demostracion_real.py` está preparado para ejecutarse localmente después de configurar `.env` y autorizar el costo. El cierre posterior registra las ejecuciones reales sin inventar resultados.
 
-## Matriz final provisional
+## Matriz provisional anterior a la prueba real
 
 | Requisito | Estado | Archivo / evidencia | Pendiente |
 |---|---|---|---|
@@ -53,3 +53,7 @@ Los resultados anteriores (43 aprobadas, 2 omitidas) son históricos; esta audit
 ## Entorno independiente
 
 Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el archivo del proyecto en dos etapas, porque se añadió `python-dotenv` durante la auditoría. En ese entorno la regresión terminó con 53 aprobadas y 2 omitidas, y `TestClient` obtuvo 200 en `/health`, `/` y `/predecir`. Detalles y comandos: [entorno-independiente.md](evidencias/entorno-independiente.md). No se ensayó un clon nuevo con el archivo definitivo en una sola instalación; por ello la reproducibilidad desde un clon limpio permanece parcial.
+
+## Cierre de pruebas reales
+
+El 8 de diciembre de 2026, los cinco casos se ejecutaron con OpenAI real y entradas sintéticas. CP-01 y la continuación de CP-03 usaron el pipeline original; CP-02 consultó métricas reales; CP-03 y CP-04 no ejecutaron herramientas; CP-05 inyectó únicamente el fallo de la herramienta. La [matriz actualizada](matriz_pruebas.md) y [registros reales](evidencias/escenarios_reales.jsonl) sustituyen las menciones anteriores que indicaban que faltaba la llamada real. El clasificador respondió normalmente después de CP-05. La regresión final fue de 63 aprobadas y 2 omitidas. Sigue pendiente la comprobación visual y la instalación desde un clon nuevo con el archivo final.

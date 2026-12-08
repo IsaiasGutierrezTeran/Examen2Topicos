@@ -4,26 +4,26 @@
 
 ## Problema y caso de uso
 
-Una persona necesita interpretar reseñas de productos en español y preparar una respuesta de atención al cliente. Envía una solicitud y, para análisis o atención, una reseña. El resultado incluye respuesta, ruta, herramienta, sentimiento y probabilidades originales; una consulta de métricas devuelve valores del archivo de evaluación. Las estimaciones pueden equivocarse. El agente no ejecuta operaciones comerciales reales.
+OpinIA Agent ayuda a interpretar reseñas de productos en español y preparar respuestas de atención al cliente. Recibe una solicitud y, para análisis o atención, una reseña. Devuelve una respuesta con ruta, herramientas, sentimiento y probabilidades originales; también permite consultar métricas. Las predicciones pueden equivocarse. El agente no ejecuta operaciones comerciales reales.
 
 ## Arquitectura y patrones
 
-Vue envía la solicitud a FastAPI; el router obtiene una decisión estructurada del LLM y el orquestador valida la ruta y los argumentos. Las rutas de análisis y atención ejecutan la herramienta de predicción con el pipeline original; la ruta de métricas lee `artifacts/metricas.json`. Cada especialista recibe instrucciones distintas. Información incompleta y fuera de alcance finalizan sin herramienta. Los tres diagramas y la ubicación de cada componente se detallan en [arquitectura_agente.md](arquitectura_agente.md).
+Vue envía la solicitud a FastAPI. El router pide una decisión estructurada al LLM y el orquestador valida la ruta y los argumentos. Análisis y atención ejecutan la herramienta de predicción con el pipeline original; métricas lee `artifacts/metricas.json`. Los especialistas usan instrucciones diferentes. Información incompleta y fuera de alcance terminan sin herramienta. Los diagramas están en [arquitectura_agente.md](arquitectura_agente.md).
 
-**Tool use** conecta decisiones del router con funciones autorizadas que devuelven resultados estructurados, reutilizando el clasificador y sus probabilidades. **Router y especialistas** separa las intenciones y la redacción apropiada para cada tarea. Ambos intervienen en el mismo flujo.
+**Tool use** conecta las decisiones con funciones autorizadas y resultados estructurados, reutilizando el clasificador y sus probabilidades. **Router y especialistas** separa las intenciones y la redacción de análisis, atención y métricas. Ambos participan en el mismo caso de uso.
 
 ## Seguridad y fallos
 
-Se validan mensajes, historial, rutas y argumentos; se limita el flujo a dos llamadas LLM y una herramienta. Las reseñas se tratan como datos y la lista de herramientas está cerrada. Los errores de proveedor y herramienta producen respuestas controladas. Los registros omiten el texto y almacenan hashes, ruta, resultado y estado; un hash no garantiza anonimato. Las instrucciones al modelo no eliminan por completo el riesgo de respuestas incorrectas o inyección.
+Se validan mensajes, historial, rutas y argumentos; cada solicitud se limita a dos llamadas al LLM y una herramienta. Las reseñas se tratan como datos y las herramientas están en una lista cerrada. Los errores de proveedor y herramienta producen respuestas controladas. Los registros omiten el texto y almacenan hashes, ruta, resultado y estado; un hash no garantiza anonimato. Las instrucciones al modelo no eliminan por completo el riesgo de respuestas incorrectas o inyección.
 
 ## Pruebas y limitaciones
 
-La [matriz](matriz_pruebas.md) documenta los cinco casos. El 8 de diciembre de 2026 se registraron 53 pruebas Python aprobadas y 2 omitidas por el artefacto experimental aislado de Kelly, además de la prueba JavaScript aprobada. El pipeline productivo se comparó mediante endpoint, servicio, herramienta y agente con router simulado.
+El 8 de diciembre de 2026 se verificaron los cinco escenarios con OpenAI real: predicción, métricas, aclaración y continuación, fuera de alcance y fallo controlado. En CP-05 solo el fallo de la herramienta fue inyectado; el LLM fue real. La [matriz](matriz_pruebas.md) y el [registro real](evidencias/escenarios_reales.jsonl) contienen entradas y resultados. El flujo de CP-01 utilizó la clasificación original y generó recomendaciones. Las salidas del LLM pueden variar.
 
-No hubo una llamada real a OpenAI en esta auditoría porque no se dispone de una clave configurada. Por ello la decisión real del proveedor y la demostración integral de los patrones permanecen pendientes. Los cinco registros anteriores son simulaciones de proveedor, aunque el pipeline y las métricas se utilizaron realmente en los casos indicados. La salida de un LLM puede variar. Para la prueba real existe `scripts/demostracion_real.py`; requiere autorización y puede generar costo.
+La regresión final registró 63 pruebas Python aprobadas y 2 omitidas, además de la prueba JavaScript aprobada. Las omisiones requieren un artefacto experimental aislado de Kelly, ajeno al pipeline productivo. La prueba JavaScript usa dobles y no acredita revisión visual. La instalación se comprobó en un entorno independiente inicialmente vacío en dos pasos; queda pendiente repetirla íntegramente desde un clon nuevo con el archivo final.
 
 ## Conclusión y uso de IA
 
-El sistema conserva el servicio del primer parcial y dispone de una arquitectura de agente verificable mediante dobles. Su aceptación definitiva requiere ejecutar y revisar las rutas con un proveedor real y completar las comprobaciones pendientes señaladas en la auditoría.
+El agente integra el modelo del primer parcial con decisiones reales del LLM, conserva las herramientas verificables y gestiona los escenarios exigidos. La disponibilidad del proveedor, el acceso al modelo y la exactitud de sus respuestas no están garantizados. La defensa debe mostrar las ejecuciones reales o identificar explícitamente las simulaciones si falla la conexión.
 
-Se utilizó Codex como asistente para auditoría, programación, pruebas y documentación. El estudiante debe revisar las decisiones y explicar personalmente el proyecto; no se atribuyen pruebas no ejecutadas.
+Se utilizó Codex como asistente para auditoría, programación, pruebas y documentación. El estudiante debe revisar y explicar personalmente el trabajo y sus resultados.
