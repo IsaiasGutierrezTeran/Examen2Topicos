@@ -117,9 +117,9 @@ Se utilizó ChatGPT/Codex para orientación, código asistido, depuración, prue
 
 ## OpinIA Agent
 
-La rama individual agrega un agente para analizar rese?as, orientar la atenci?n al cliente y consultar m?tricas. La predicci?n utiliza el pipeline original. Se requieren una clave y un modelo de OpenAI con acceso a salidas estructuradas. La clave permanece en el servidor; las solicitudes se env?an al proveedor. No incluyas informaci?n personal innecesaria.
+La rama individual agrega un agente para analizar reseñas, orientar la atención al cliente y consultar métricas. La predicción utiliza el pipeline original. Se requieren una clave y un modelo de OpenAI con acceso a salidas estructuradas. La clave permanece en el servidor; las solicitudes se envían al proveedor. No incluyas información personal innecesaria.
 
-En PowerShell, desde la ra?z:
+En PowerShell, desde la raíz:
 
 ```powershell
 python -m venv .venv
@@ -130,6 +130,8 @@ $env:AGENTE_TIMEOUT = "30"
 .\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Abre `http://127.0.0.1:8000/` y utiliza OpinIA Agent. Las variables deben configurarse en la terminal del servidor; `.env.example` es una plantilla y no se carga autom?ticamente. Nunca registres la clave en Git. El registro local se escribe en `logs/agente.jsonl`; no contiene el texto de entrada. Para pruebas usa rese?as sint?ticas.
+Abre `http://127.0.0.1:8000/` y utiliza OpinIA Agent. Las variables deben configurarse en la terminal del servidor; `.env.example` es una plantilla y no se carga automáticamente. Nunca registres la clave en Git. El registro local se escribe en `logs/agente.jsonl`; no contiene el texto de entrada. Para pruebas usa reseñas sintéticas.
 
-La instalaci?n limpia con la URL del modelo espa?ol y la integraci?n con un proveedor real est?n pendientes de verificaci?n. Consulta la [auditor?a](docs/auditoria_inicial.md), [arquitectura](docs/arquitectura_agente.md), [matriz](docs/matriz_pruebas.md) e [informe](docs/informe_final.md) para conocer resultados y pendientes. Las pruebas con dobles no acreditan una llamada real al LLM.
+La instalación limpia con la URL del modelo español y la integración con un proveedor real están pendientes de verificación. Consulta la [auditoría](docs/auditoria_inicial.md), [arquitectura](docs/arquitectura_agente.md), [matriz](docs/matriz_pruebas.md) e [informe](docs/informe_final.md) para conocer resultados y pendientes. Las pruebas con dobles no acreditan una llamada real al LLM.
+
+Verificación posterior: las dependencias se instalaron por separado en un entorno virtual y el archivo corregido se resolvió en ese entorno preparado. Se registraron 43 pruebas Python aprobadas, 2 omitidas y la prueba JavaScript aprobada; una prueba adicional del agente verificó el pipeline original con router simulado. La integración real del LLM continúa pendiente de credenciales.

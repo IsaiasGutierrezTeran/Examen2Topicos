@@ -11,3 +11,7 @@ Ejecución local del 8 de diciembre de 2026: `python -m pytest tests/test_agente
 | CP-05 | Análisis con fallo de herramienta | Error comprensible | Error controlado registrado, una llamada simulada | `test_cp05_fallo_controlado`; aprobada con fallo inyectado |
 
 Cada prueba captura el registro de ejecución en memoria para comprobar estado, ruta y llamadas según el caso; no constituye un registro persistente de una demostración real. Deben guardarse registros JSONL de entradas sintéticas tras configurar el proveedor y repetir los escenarios, incluido el modelo real. Las salidas pueden variar entre ejecuciones.
+
+## Evidencia adicional
+
+En `docs/evidencias/escenarios_simulados.jsonl` están las entradas sintéticas, las respuestas y los registros de los cinco casos. El proveedor es simulado en todos ellos; CP-01 ejecutó el pipeline original y CP-02 consultó las métricas originales. `test_cp01_pipeline_real_con_router_simulado` compara el resultado con la herramienta real. La integración con proveedor real permanece pendiente. El conjunto del agente registró 9 pruebas aprobadas en `.venv`; la regresión anterior registró 43 aprobadas y 2 omitidas, antes de añadir la prueba adicional.

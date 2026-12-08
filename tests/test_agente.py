@@ -85,3 +85,12 @@ def test_no_acepta_resena_inventada():
     respuesta = ejecutar(Solicitud(mensaje="Analiza mi reseña"), proveedor_factory=lambda: proveedor, auditor=lambda registro: None)
     assert respuesta["ruta"] == "informacion"
     assert not respuesta["herramientas"]
+
+def test_cp01_pipeline_real_con_router_simulado():
+    resena = "El producto llego roto y no funciona."
+    respuesta, registro, proveedor = escenario("analisis", resena)
+    original = ejecutar_herramienta("predecir_sentimiento", {"texto": resena})
+    assert respuesta["prediccion"] == original
+    assert sum(original["probabilidades"].values()) == pytest.approx(1)
+    assert registro["herramientas"][0]["resultado"] == original
+    assert proveedor.llamadas == 2

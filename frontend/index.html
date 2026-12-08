@@ -193,20 +193,20 @@
 
     <section class="card" aria-labelledby="titulo-agente">
       <h2 id="titulo-agente">OpinIA Agent</h2>
-      <p>Analiza rese?as, solicita orientaci?n para atenci?n al cliente o consulta las m?tricas.</p>
+      <p>Analiza reseñas, solicita orientación para atención al cliente o consulta las métricas.</p>
       <div class="ejemplos">
         <button v-for="ej in ejemplosAgente" :key="ej" @click="mensajeAgente = ej" :disabled="cargandoAgente">{{ ej }}</button>
       </div>
       <label for="mensaje-agente">Tu solicitud</label>
       <textarea id="mensaje-agente" v-model="mensajeAgente" maxlength="5000" :disabled="cargandoAgente"></textarea>
-      <button @click="enviarAgente" :disabled="cargandoAgente || !mensajeAgente.trim()">{{ cargandoAgente ? 'Consultando?' : 'Enviar solicitud' }}</button>
-      <p role="status" aria-live="polite">{{ cargandoAgente ? 'Consultando al agente?' : errorAgente }}</p>
+      <button @click="enviarAgente" :disabled="cargandoAgente || !mensajeAgente.trim()">{{ cargandoAgente ? 'Consultando...' : 'Enviar solicitud' }}</button>
+      <p role="status" aria-live="polite">{{ cargandoAgente ? 'Consultando al agente...' : errorAgente }}</p>
       <article v-for="(turno, indice) in conversacionAgente" :key="indice" class="dato">
-        <strong>{{ turno.rol === 'usuario' ? 'T?' : 'OpinIA Agent' }}</strong>
+        <strong>{{ turno.rol === 'usuario' ? 'Tú' : 'OpinIA Agent' }}</strong>
         <p style="white-space: pre-wrap">{{ turno.contenido }}</p>
         <template v-if="turno.detalle">
           <div v-if="turno.detalle.prediccion"><strong>Sentimiento: {{ turno.detalle.prediccion.sentimiento }}</strong><p v-for="(p, clase) in turno.detalle.prediccion.probabilidades" :key="clase">{{ clase }}: {{ porcentaje(p) }}</p></div>
-          <details><summary>Ver trazabilidad</summary><p>Estado: {{ turno.detalle.estado }} ? Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><pre style="white-space: pre-wrap; overflow-wrap: anywhere">{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
+          <details><summary>Ver trazabilidad</summary><p>Estado: {{ turno.detalle.estado }} · Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><pre style="white-space: pre-wrap; overflow-wrap: anywhere">{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
         </template>
       </article>
     </section>
@@ -382,7 +382,7 @@ createApp({
     const cargandoAgente = ref(false);
     const errorAgente = ref("");
     const conversacionAgente = ref([]);
-    const ejemplosAgente = ["Analiza esta rese?a: El producto lleg? roto.", "?C?mo deber?a responder a un cliente que recibi? un producto defectuoso?", "Mu?strame las m?tricas del modelo."];
+    const ejemplosAgente = ["Analiza esta reseña: El producto llegó roto.", "¿Cómo deberáa responder a un cliente que recibió un producto defectuoso?", "Muéstrame las métricas del modelo."];
     async function enviarAgente() {
       const mensaje = mensajeAgente.value.trim();
       if (!mensaje || cargandoAgente.value) return;
@@ -398,7 +398,7 @@ createApp({
         conversacionAgente.value.push({rol: 'asistente', contenido: datos.respuesta, detalle: datos});
         conversacionAgente.value = conversacionAgente.value.slice(-12);
       } catch (error) {
-        errorAgente.value = 'No fue posible conectar con el agente. Int?ntalo nuevamente.';
+        errorAgente.value = 'No fue posible conectar con el agente. Inténtalo nuevamente.';
       } finally { cargandoAgente.value = false; }
     }
     const texto = ref("");
