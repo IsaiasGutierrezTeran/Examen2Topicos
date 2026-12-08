@@ -21,11 +21,12 @@ def cargar_pipeline():
     return joblib.load(RUTA_MODELO)
 
 
-def predecir_sentimiento(texto: str):
+def predecir_sentimiento(texto: str, modelo=None):
     if not isinstance(texto, str) or not texto.strip():
         raise ValueError("Debes ingresar una reseña válida.")
 
-    modelo = cargar_pipeline()
+    if modelo is None:
+        modelo = cargar_pipeline()
 
     sentimiento = str(modelo.predict([texto])[0])
 

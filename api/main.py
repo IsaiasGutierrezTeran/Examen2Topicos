@@ -10,6 +10,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.nlp.preprocesamiento import procesar_texto
+from src.models.servicio_modelo import predecir_sentimiento
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -71,21 +72,10 @@ def predecir(entrada: EntradaTexto):
         )
 
     try:
-        prediccion = modelo.predict([entrada.texto])[0]
-        probabilidades = {
-            str(clase): float(probabilidad)
-            for clase, probabilidad in zip(
-                modelo.classes_,
-                modelo.predict_proba([entrada.texto])[0]
-            )
-        }
+        return predecir_sentimiento(entrada.texto, modelo=modelo)
     except (ValueError, TypeError) as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
 
-    return {
-        "sentimiento": str(prediccion),
-        "probabilidades": probabilidades
-    }
 
 
 
