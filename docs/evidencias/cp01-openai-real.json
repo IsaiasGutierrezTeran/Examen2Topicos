@@ -1,0 +1,41 @@
+{
+  "caso": "CP-01",
+  "entrada_sintetica": "Analiza esta reseña y dime cómo responder al cliente: El producto llegó roto y no funciona.",
+  "modalidad": "LLM real y pipeline original",
+  "resultado_observado": "Ruta de atencion; herramienta de prediccion ejecutada; respuesta de atencion generada.",
+  "registro": {
+    "id": "c7d04857-962a-44f4-b2ff-1a9d69855e46",
+    "fecha": "2026-12-08T08:11:17.065032+00:00",
+    "version": "0.1.0",
+    "proveedor": "openai",
+    "modalidad": "real",
+    "herramienta_modalidad": "real",
+    "modelo": "gpt-6-luna",
+    "ruta": "atencion",
+    "herramientas": [
+      {
+        "nombre": "predecir_sentimiento",
+        "estado": "ok",
+        "resultado": {
+          "sentimiento": "negativo",
+          "probabilidades": {
+            "negativo": 0.5532290170363832,
+            "neutro": 0.30155717323671694,
+            "positivo": 0.1452138097269
+          }
+        },
+        "argumentos": {
+          "texto_sha256": "6cace66c074871af71f4b07a527f4edb2699439ccaf824520ef4b91cd375442f"
+        }
+      }
+    ],
+    "entrada_sha256": "d37da43c3568f700bbb382c8c784279ad261c1813f54c262292daec1f7af2f2a",
+    "llamadas_llm": 2,
+    "cantidad_herramientas": 1,
+    "duracion_ms": 6278,
+    "estado": "ok",
+    "error": null,
+    "detalle_error": null,
+    "estado_http_proveedor": null
+  }
+}
