@@ -43,3 +43,5 @@ Ejemplos: «Analiza esta reseña: el producto llegó roto», «¿Cuál es el F1-
 Si aparece «servicio de lenguaje no disponible», verifica la clave y acceso al modelo sin compartir secretos, la conexión y el tiempo límite. Si falla el modelo, instala las versiones declaradas y el paquete español de spaCy, y comprueba `artifacts/pipeline.joblib`. Si no carga Vue, comprueba el acceso al CDN. La prueba real del LLM y sus cinco rutas permanece pendiente hasta obtener evidencia; las pruebas con dobles no la sustituyen.
 
 Se utilizó Codex como asistente en auditoría, programación, pruebas y documentación. El estudiante debe revisar y poder explicar el trabajo y sus resultados.
+
+La instalación también se ensayó en un entorno independiente inicialmente vacío en dos pasos; la regresión y tres endpoints respondieron correctamente. Falta comprobar el procedimiento completo desde un clon nuevo con el archivo de requisitos definitivo. Véase [evidencia del entorno](docs/evidencias/entorno-independiente.md).

@@ -45,7 +45,11 @@ Los resultados anteriores (43 aprobadas, 2 omitidas) son históricos; esta audit
 | Tool use y router/especialistas | PARCIAL | `router.py`, `orchestrator.py`, matriz | Demostración integral con LLM real |
 | Validaciones y registro | PARCIAL | esquemas, pruebas y JSONL | Comprobar registros con ejecución real; hash no es anonimización |
 | Cinco escenarios | PARCIAL | `matriz_pruebas.md`, JSONL sintético | Rutas reales y continuación CP-03 con proveedor real |
-| Instalación limpia | NO VERIFICABLE hasta completar el ensayo | entorno independiente en preparación | Registrar resultado completo |
+| Instalación limpia | PARCIAL | entorno independiente y pruebas verificadas en dos pasos | Repetir desde clon nuevo con archivo definitivo |
 | Informe, diagrama y defensa | COMPLETO como documentación | informe, arquitectura y guion | Ensayar defensa real |
 | Historial y etiqueta | COMPLETO para ascendencia local | `git merge-base`, `git rev-parse` | Auditoría de secretos no exhaustiva |
 | Seguridad para publicación | NO VERIFICABLE | búsqueda de patrones parcial | Revisión humana de datos, secretos y binarios |
+
+## Entorno independiente
+
+Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el archivo del proyecto en dos etapas, porque se añadió `python-dotenv` durante la auditoría. En ese entorno la regresión terminó con 53 aprobadas y 2 omitidas, y `TestClient` obtuvo 200 en `/health`, `/` y `/predecir`. Detalles y comandos: [entorno-independiente.md](evidencias/entorno-independiente.md). No se ensayó un clon nuevo con el archivo definitivo en una sola instalación; por ello la reproducibilidad desde un clon limpio permanece parcial.
