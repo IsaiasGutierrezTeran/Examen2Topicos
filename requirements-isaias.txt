@@ -13,5 +13,5 @@ numpy==2.5.4
 joblib==1.6.0
 matplotlib==3.11.2
 # Paquete linguistico instalado aparte de spaCy.
-es-core-news-sm==3.8.0
+es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl
 # Su obtencion en un entorno limpio queda pendiente de verificar.

@@ -113,3 +113,23 @@ La versión de entrega se identifica con entrega-final sobre el commit publicado
 - [spaCy](https://spacy.io/), [NLTK](https://www.nltk.org/), [scikit-learn](https://scikit-learn.org/), [FastAPI](https://fastapi.tiangolo.com/), [Vue](https://vuejs.org/)
 Repositorio: https://github.com/IsaiasGutierrezTeran/Proyecto_Topicos
 Se utilizó ChatGPT/Codex para orientación, código asistido, depuración, pruebas, auditoría y documentación. Los integrantes deben revisar, explicar y modificar lo incorporado. No se atribuyen a la IA verificaciones no ejecutadas.
+
+
+## OpinIA Agent
+
+La rama individual agrega un agente para analizar rese?as, orientar la atenci?n al cliente y consultar m?tricas. La predicci?n utiliza el pipeline original. Se requieren una clave y un modelo de OpenAI con acceso a salidas estructuradas. La clave permanece en el servidor; las solicitudes se env?an al proveedor. No incluyas informaci?n personal innecesaria.
+
+En PowerShell, desde la ra?z:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-isaias.txt
+$env:OPENAI_API_KEY = "tu-clave"
+$env:OPENAI_MODEL = "gpt-4o-mini"
+$env:AGENTE_TIMEOUT = "30"
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Abre `http://127.0.0.1:8000/` y utiliza OpinIA Agent. Las variables deben configurarse en la terminal del servidor; `.env.example` es una plantilla y no se carga autom?ticamente. Nunca registres la clave en Git. El registro local se escribe en `logs/agente.jsonl`; no contiene el texto de entrada. Para pruebas usa rese?as sint?ticas.
+
+La instalaci?n limpia con la URL del modelo espa?ol y la integraci?n con un proveedor real est?n pendientes de verificaci?n. Consulta la [auditor?a](docs/auditoria_inicial.md), [arquitectura](docs/arquitectura_agente.md), [matriz](docs/matriz_pruebas.md) e [informe](docs/informe_final.md) para conocer resultados y pendientes. Las pruebas con dobles no acreditan una llamada real al LLM.
