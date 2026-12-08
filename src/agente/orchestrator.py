@@ -36,7 +36,9 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
         elif decision.ruta == "fuera_de_alcance":
             resultado["respuesta"] = "Solo puedo analizar reseñas, orientar la atención al cliente y consultar métricas del modelo."
         else:
-            if decision.ruta in ("analisis", "atencion") and not decision.resena.strip():
+            textos = [solicitud.mensaje] + [m.contenido for m in solicitud.historial if m.rol == "usuario"]
+            resena_verificable = bool(decision.resena.strip()) and any(decision.resena in texto for texto in textos)
+            if decision.ruta in ("analisis", "atencion") and not resena_verificable:
                 resultado["ruta"] = "informacion"
                 resultado["respuesta"] = "Comparte la reseña que deseas analizar."
             else:
@@ -50,7 +52,8 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
                     resultado["error"] = "herramienta_no_disponible"
                     resultado["respuesta"] = "No fue posible consultar el servicio necesario. Inténtalo más tarde."
                     return resultado
-                resultado["herramientas"].append({"nombre": nombre, "estado": "ok", "resultado": datos})
+                resultado["herramientas"].append({"nombre": nombre, "estado": "ok", "resultado": datos,
+                                                  "argumentos": {"texto_sha256": hashlib.sha256(decision.resena.encode()).hexdigest()} if args else {}})
                 if nombre == "predecir_sentimiento":
                     resultado["prediccion"] = datos
                 llamadas += 1

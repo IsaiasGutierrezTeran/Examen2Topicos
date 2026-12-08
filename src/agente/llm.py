@@ -25,6 +25,13 @@ class ProveedorOpenAI:
 
     def estructurado(self, instrucciones: str, datos: dict, esquema: type[BaseModel]):
         schema = esquema.model_json_schema()
+        def limpiar(objeto):
+            if isinstance(objeto, dict):
+                return {k: limpiar(v) for k, v in objeto.items() if k not in {"maxLength", "minLength", "title"}}
+            if isinstance(objeto, list):
+                return [limpiar(v) for v in objeto]
+            return objeto
+        schema = limpiar(schema)
         schema["additionalProperties"] = False
         try:
             respuesta = httpx.post(
