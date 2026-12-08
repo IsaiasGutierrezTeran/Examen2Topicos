@@ -56,4 +56,6 @@ En la prueba controlada del 8 de diciembre de 2026, OpenAI respondió HTTP 401 `
 
 ## Resultados de cierre
 
-Los cinco casos se ejecutaron con OpenAI real y entradas sintéticas; CP-05 usa un fallo de herramienta inyectado. Consulta la [matriz de resultados](docs/matriz_pruebas.md) y [registros reales](docs/evidencias/escenarios_reales.jsonl). La regresión final obtuvo 63 pruebas Python aprobadas, 2 omitidas y una prueba JavaScript aprobada. Quedan pendientes la revisión visual en navegador y la instalación en una sola ejecución desde un clon nuevo.
+Los cinco casos se ejecutaron con OpenAI real y entradas sintéticas; CP-05 usa un fallo de herramienta inyectado. Consulta la [matriz de resultados](docs/matriz_pruebas.md) y [registros reales](docs/evidencias/escenarios_reales.jsonl). La regresión final obtuvo 63 pruebas Python aprobadas, 2 omitidas y una prueba JavaScript aprobada. Queda pendiente la instalación en una sola ejecución desde un clon nuevo.
+
+La revisión visual incluyó la vista inicial en escritorio y móvil emulado, y un envío real con respuesta, predicción y trazabilidad en móvil. Véase [evidencia visual](docs/evidencias/interfaz-visual.md).

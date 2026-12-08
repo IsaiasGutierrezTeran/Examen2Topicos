@@ -16,3 +16,5 @@ Tras CP-05 se consultó `/predecir` con una reseña sintética: respondió con s
 La evidencia anterior [escenarios_simulados.jsonl](evidencias/escenarios_simulados.jsonl) se conserva y está identificada como simulación. La primera ejecución real adicional se encuentra en [cp01-openai-real.json](evidencias/cp01-openai-real.json).
 
 En el cierre, `.venv\Scripts\python.exe -m pytest tests/ -q -rs` registró 63 aprobadas y 2 omitidas, y `node --test tests/test_frontend.cjs` pasó. Las omisiones requieren el pipeline experimental aislado de Kelly; no son del pipeline productivo. Salidas: [Python](evidencias/pytest-cierre.txt) y [frontend](evidencias/frontend-cierre.txt). El test JavaScript simula Vue y la API y no sustituye la revisión visual en navegador.
+
+Se revisó la vista inicial en Edge de escritorio y Chrome con emulación móvil de 390 píxeles. Desde la vista móvil se envió una reseña sintética y aparecieron respuesta, predicción y trazabilidad sin desbordamiento horizontal. Detalles y capturas: [revisión visual](evidencias/interfaz-visual.md). Esta emulación no sustituye la comprobación en todos los dispositivos físicos.

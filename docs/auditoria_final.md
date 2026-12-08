@@ -57,3 +57,5 @@ Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el arch
 ## Cierre de pruebas reales
 
 El 8 de diciembre de 2026, los cinco casos se ejecutaron con OpenAI real y entradas sintéticas. CP-01 y la continuación de CP-03 usaron el pipeline original; CP-02 consultó métricas reales; CP-03 y CP-04 no ejecutaron herramientas; CP-05 inyectó únicamente el fallo de la herramienta. La [matriz actualizada](matriz_pruebas.md) y [registros reales](evidencias/escenarios_reales.jsonl) sustituyen las menciones anteriores que indicaban que faltaba la llamada real. El clasificador respondió normalmente después de CP-05. La regresión final fue de 63 aprobadas y 2 omitidas. Sigue pendiente la comprobación visual y la instalación desde un clon nuevo con el archivo final.
+
+La interfaz se comprobó visualmente en escritorio y móvil emulado; en móvil se realizó además una solicitud real con predicción y trazabilidad. [Evidencia](evidencias/interfaz-visual.md). La instalación desde un clon nuevo sigue pendiente hasta completar la prueba correspondiente.
