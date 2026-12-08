@@ -45,3 +45,11 @@ Si aparece «servicio de lenguaje no disponible», verifica la clave y acceso al
 Se utilizó Codex como asistente en auditoría, programación, pruebas y documentación. El estudiante debe revisar y poder explicar el trabajo y sus resultados.
 
 La instalación también se ensayó en un entorno independiente inicialmente vacío en dos pasos; la regresión y tres endpoints respondieron correctamente. Falta comprobar el procedimiento completo desde un clon nuevo con el archivo de requisitos definitivo. Véase [evidencia del entorno](docs/evidencias/entorno-independiente.md).
+
+### Diagnóstico del proveedor
+
+El archivo debe estar en `C:\proycto2topicos\.env` para esta instalación local. Edítalo con `notepad .env`: asigna una clave API válida a `OPENAI_API_KEY` y un modelo accesible a `OPENAI_MODEL`. No compartas la clave ni la añadas a Git. Si existen variables del mismo nombre en el entorno del servidor, tienen prioridad sobre `.env`; reinicia el servidor después de cambiar la configuración. Comprueba que la cuenta tenga acceso al modelo y créditos si el proveedor lo requiere.
+
+El panel de trazabilidad distingue `clave_no_configurada`, `configuracion_invalida`, `autenticacion` (HTTP 401), `permisos` (403), `modelo_no_disponible` (404), `cuota_o_saldo` (429 con código de cuota reconocido), `limite_solicitudes` (otros 429), `solicitud_invalida` (400), `proveedor_error` (5xx), `tiempo_agotado`, `conexion` y `respuesta_invalida`. Un HTTP 400 no identifica por sí solo si el problema es el esquema o algún otro argumento. Los registros incluyen solo la categoría y el estado HTTP, no la clave ni el mensaje del proveedor. El servicio utiliza `httpx` directamente, no el SDK de OpenAI.
+
+En la prueba controlada del 8 de diciembre de 2026, OpenAI respondió HTTP 401 `invalid_api_key`; por tanto, la clave de ese momento fue rechazada. Esa respuesta no permite concluir nada sobre el saldo ni el acceso al modelo. Sustituye la clave localmente y repite la prueba real autorizada antes de declarar funcional el agente.

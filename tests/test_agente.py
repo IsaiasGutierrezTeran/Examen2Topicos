@@ -75,6 +75,7 @@ def test_validacion_y_lista_cerrada():
 
 def test_fallo_proveedor(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.setattr("src.agente.llm.load_dotenv", lambda *args, **kwargs: None)
     registros = []
     respuesta = ejecutar(Solicitud(mensaje="Hola"), auditor=registros.append)
     assert respuesta["error"] == "proveedor_no_disponible"

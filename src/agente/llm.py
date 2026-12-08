@@ -3,39 +3,65 @@ import json
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 import httpx
+from dotenv import load_dotenv
 from pydantic import BaseModel
 
 
 class ErrorProveedor(Exception):
-    pass
+    def __init__(self, codigo="proveedor_no_disponible", estado_http=None):
+        self.codigo = codigo
+        self.estado_http = estado_http
+        super().__init__(codigo)
+
+
+def clasificar_http(respuesta):
+    estado = respuesta.status_code
+    try:
+        error = respuesta.json().get("error", {})
+        codigo = error.get("code") if isinstance(error, dict) else None
+    except (ValueError, AttributeError):
+        codigo = None
+    if estado == 401:
+        return "autenticacion"
+    if estado == 403:
+        return "permisos"
+    if estado == 404:
+        return "modelo_no_disponible"
+    if estado == 429:
+        if codigo in {"insufficient_quota", "credit_balance_exhausted", "billing_hard_limit_reached"}:
+            return "cuota_o_saldo"
+        return "limite_solicitudes"
+    if estado == 400:
+        return "solicitud_invalida"
+    if estado >= 500:
+        return "proveedor_error"
+    return "proveedor_no_disponible"
 
 
 class ProveedorOpenAI:
     def __init__(self):
         load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
-        self.clave = os.getenv("OPENAI_API_KEY", "")
-        self.modelo = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+        self.clave = os.getenv("OPENAI_API_KEY", "").strip()
+        self.modelo = os.getenv("OPENAI_MODEL", "gpt-6-luna").strip()
         try:
             self.timeout = float(os.getenv("AGENTE_TIMEOUT", "30"))
         except ValueError as error:
-            raise ErrorProveedor("Tiempo límite de proveedor inválido") from error
-        if not 0 < self.timeout <= 120:
-            raise ErrorProveedor("Tiempo límite de proveedor inválido")
+            raise ErrorProveedor("configuracion_invalida") from error
+        if not 0 < self.timeout <= 120 or not self.modelo:
+            raise ErrorProveedor("configuracion_invalida")
         if not self.clave:
-            raise ErrorProveedor("Falta configurar la clave del proveedor")
+            raise ErrorProveedor("clave_no_configurada")
 
     def estructurado(self, instrucciones: str, datos: dict, esquema: type[BaseModel]):
-        schema = esquema.model_json_schema()
         def limpiar(objeto):
             if isinstance(objeto, dict):
                 return {k: limpiar(v) for k, v in objeto.items() if k not in {"maxLength", "minLength", "title"}}
             if isinstance(objeto, list):
                 return [limpiar(v) for v in objeto]
             return objeto
-        schema = limpiar(schema)
+
+        schema = limpiar(esquema.model_json_schema())
         schema["additionalProperties"] = False
         try:
             respuesta = httpx.post(
@@ -47,7 +73,8 @@ class ProveedorOpenAI:
                                             "strict": True, "schema": schema}}},
                 timeout=self.timeout,
             )
-            respuesta.raise_for_status()
+            if respuesta.is_error:
+                raise ErrorProveedor(clasificar_http(respuesta), respuesta.status_code)
             contenido = respuesta.json()
             if contenido.get("status") != "completed":
                 raise ValueError("Respuesta incompleta")
@@ -56,5 +83,9 @@ class ProveedorOpenAI:
             if len(textos) != 1:
                 raise ValueError("Respuesta estructurada ausente")
             return esquema.model_validate_json(textos[0])
-        except (httpx.HTTPError, ValueError, KeyError, TypeError) as error:
-            raise ErrorProveedor("No se pudo obtener una respuesta válida del proveedor") from error
+        except httpx.TimeoutException as error:
+            raise ErrorProveedor("tiempo_agotado") from error
+        except httpx.RequestError as error:
+            raise ErrorProveedor("conexion") from error
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise ErrorProveedor("respuesta_invalida") from error

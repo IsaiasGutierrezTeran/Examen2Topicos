@@ -25,7 +25,7 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
     inicio = time.monotonic()
     resultado = {"id": str(uuid4()), "estado": "error", "ruta": None, "respuesta": "",
                  "herramientas": [], "prediccion": None, "error": None,
-                 "llamadas_llm": 0, "cantidad_herramientas": 0}
+                 "llamadas_llm": 0, "cantidad_herramientas": 0, "detalle_error": None, "estado_http_proveedor": None}
     llamadas = 0
     try:
         proveedor = proveedor_factory()
@@ -60,10 +60,26 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
                 llamadas += 1
                 resultado["respuesta"] = responder(proveedor, decision.ruta, solicitud.mensaje, datos)
         resultado["estado"] = "ok"
-    except ErrorProveedor:
-        logger.warning("Fallo del proveedor LLM")
+    except ErrorProveedor as error:
+        mensajes = {
+            "clave_no_configurada": "Configura la clave del proveedor en el archivo .env del servidor.",
+            "configuracion_invalida": "La configuración del proveedor no es válida.",
+            "autenticacion": "El proveedor rechazó la clave API. Revisa la clave configurada en el servidor.",
+            "permisos": "La cuenta no tiene permiso para usar el proveedor o el modelo configurado.",
+            "modelo_no_disponible": "El modelo configurado no está disponible para esta solicitud.",
+            "cuota_o_saldo": "El proveedor indica que se agotó la cuota o el saldo disponible.",
+            "limite_solicitudes": "El proveedor ha limitado las solicitudes. Inténtalo más tarde.",
+            "solicitud_invalida": "El proveedor rechazó la solicitud o su formato. Revisa la configuración.",
+            "proveedor_error": "El proveedor está experimentando un error. Inténtalo más tarde.",
+            "tiempo_agotado": "La respuesta del proveedor tardó demasiado. Inténtalo más tarde.",
+            "conexion": "No se pudo conectar con el proveedor. Comprueba la conexión.",
+            "respuesta_invalida": "El proveedor devolvió una respuesta que no se pudo validar.",
+        }
+        logger.warning("Fallo del proveedor: codigo=%s http=%s", error.codigo, error.estado_http)
         resultado["error"] = "proveedor_no_disponible"
-        resultado["respuesta"] = "El servicio de lenguaje no está disponible. Inténtalo más tarde."
+        resultado["detalle_error"] = error.codigo
+        resultado["estado_http_proveedor"] = error.estado_http
+        resultado["respuesta"] = mensajes.get(error.codigo, "El servicio de lenguaje no está disponible. Inténtalo más tarde.")
     except Exception as error:
         logger.warning("Error del agente: %s", type(error).__name__)
         resultado["error"] = "error_interno"
@@ -79,7 +95,8 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
                     "ruta": resultado["ruta"], "herramientas": resultado["herramientas"],
                     "entrada_sha256": hashlib.sha256(solicitud.mensaje.encode()).hexdigest(),
                     "llamadas_llm": llamadas, "cantidad_herramientas": resultado["cantidad_herramientas"], "duracion_ms": round((time.monotonic()-inicio)*1000),
-                    "estado": resultado["estado"], "error": resultado["error"]}
+                    "estado": resultado["estado"], "error": resultado["error"],
+                    "detalle_error": resultado["detalle_error"], "estado_http_proveedor": resultado["estado_http_proveedor"]}
         try:
             auditor(registro)
         except OSError:

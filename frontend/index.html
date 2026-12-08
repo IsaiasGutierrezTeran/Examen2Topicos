@@ -231,7 +231,7 @@
           <p style="white-space: pre-wrap">{{ turno.contenido }}</p>
           <template v-if="turno.detalle">
             <div v-if="turno.detalle.prediccion" class="agente-prediccion"><strong>Sentimiento: {{ turno.detalle.prediccion.sentimiento }}</strong><p v-for="(p, clase) in turno.detalle.prediccion.probabilidades" :key="clase">{{ clase }}: {{ porcentaje(p) }}</p><p class="ayuda">Las probabilidades son estimaciones del modelo.</p></div>
-            <details class="agente-traza"><summary>Ver trazabilidad</summary><p>ID: {{ turno.detalle.id }} · Estado: {{ turno.detalle.estado }} · Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><p>Llamadas al LLM: {{ turno.detalle.llamadas_llm }} · Herramientas: {{ turno.detalle.cantidad_herramientas }} · Error: {{ turno.detalle.error || 'ninguno' }}</p><pre>{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
+            <details class="agente-traza"><summary>Ver trazabilidad</summary><p>ID: {{ turno.detalle.id }} · Estado: {{ turno.detalle.estado }} · Ruta: {{ turno.detalle.ruta || 'sin seleccionar' }}</p><p>Llamadas al LLM: {{ turno.detalle.llamadas_llm }} · Herramientas: {{ turno.detalle.cantidad_herramientas }} · Error: {{ turno.detalle.detalle_error || turno.detalle.error || 'ninguno' }}<span v-if="turno.detalle.estado_http_proveedor"> · HTTP {{ turno.detalle.estado_http_proveedor }}</span></p><pre>{{ JSON.stringify(turno.detalle.herramientas, null, 2) }}</pre></details>
           </template>
         </article>
       </div>
