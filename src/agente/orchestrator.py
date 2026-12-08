@@ -74,6 +74,7 @@ def ejecutar(solicitud, proveedor_factory=ProveedorOpenAI, herramienta=ejecutar_
         registro = {"id": resultado["id"], "fecha": datetime.now(timezone.utc).isoformat(),
                     "version": "0.1.0", "proveedor": "openai" if proveedor_factory is ProveedorOpenAI else "inyectado",
                     "modalidad": "real" if proveedor_factory is ProveedorOpenAI else "simulada",
+                    "herramienta_modalidad": "real" if herramienta is ejecutar_herramienta else "inyectada",
                     "modelo": getattr(locals().get("proveedor"), "modelo", None),
                     "ruta": resultado["ruta"], "herramientas": resultado["herramientas"],
                     "entrada_sha256": hashlib.sha256(solicitud.mensaje.encode()).hexdigest(),

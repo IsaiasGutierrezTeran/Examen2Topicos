@@ -24,3 +24,28 @@ La revisión usa el texto completo del enunciado proporcionado por el estudiante
 | Auditoría independiente | Pendiente | No existe paquete | Preparar fuente y evidencia sanitizada fuera del repositorio | Media |
 
 Los resultados anteriores (43 aprobadas, 2 omitidas) son históricos; esta auditoría debe repetir las pruebas antes de confirmar el estado actual.
+
+## Verificaciones y correcciones de esta auditoría
+
+- La consulta oficial identifica `gpt-4o-mini` como descontinuado. Se cambió la plantilla a `gpt-6-luna`, con Responses y Structured Outputs según la documentación oficial; su acceso y funcionamiento con la cuenta no se han verificado. El proveedor usa HTTP (`httpx`), no el SDK de OpenAI. Fuentes: https://developers.openai.com/api/docs/models/gpt-4o-mini y https://developers.openai.com/api/docs/models/gpt-6-luna y https://developers.openai.com/api/docs/guides/structured-outputs.
+- Se añadió lectura local de `.env` con `python-dotenv`, sin sobrescribir variables existentes; la clave sigue excluida de Git. Se valida estado completado del proveedor y se devuelve error controlado ante una respuesta inválida.
+- Se añadieron ID, contadores y error al panel y modalidad de herramienta al registro; se corrigió el mensaje del frontend y se añadieron pruebas de historial, envío duplicado y fallo de red.
+- `test_equivalencia_cuatro_rutas` comparó la misma reseña a través de endpoint, servicio, herramienta y agente con router simulado; los resultados coincidieron. Se comprobaron clases y probabilidades. Se añadieron pruebas de límites, inyección con doble, fallo y recuperación, y formato del proveedor con HTTP simulado.
+- La regresión en `.venv` produjo 49 aprobadas y 2 omitidas, con dos advertencias. Las omisiones requieren reproducir un pipeline experimental aislado del primer parcial; no son necesarias para cargar el pipeline productivo, pero siguen sin verificarse. `node --test tests/test_frontend.cjs` pasó.
+- Una búsqueda por patrones de claves OpenAI, GitHub, AWS y cabeceras de claves privadas no encontró coincidencias en archivos de texto versionados ni parches históricos. Esta búsqueda es parcial, no analiza semántica ni garantiza ausencia de secretos en binarios. Por eso no se certifica todo el historial como seguro para un bundle compartible.
+- No se ejecutó una llamada real a OpenAI: no hay clave configurada. `scripts/demostracion_real.py` está preparado para ejecutarse localmente después de configurar `.env` y autorizar el costo. No existe evidencia real fabricada.
+
+## Matriz final provisional
+
+| Requisito | Estado | Archivo / evidencia | Pendiente |
+|---|---|---|---|
+| Caso de uso y acceso web | COMPLETO para implementación y pruebas con dobles | frontend, endpoint y pruebas JS | Prueba visual y con LLM real |
+| Pipeline original y probabilidades | COMPLETO para entorno probado | `test_equivalencia_cuatro_rutas` | No supone exactitud garantizada del clasificador |
+| Decisión de LLM durante ejecución | PARCIAL | `llm.py`, `router.py`; HTTP simulado | Verificar cuenta, salida y rutas con OpenAI real |
+| Tool use y router/especialistas | PARCIAL | `router.py`, `orchestrator.py`, matriz | Demostración integral con LLM real |
+| Validaciones y registro | PARCIAL | esquemas, pruebas y JSONL | Comprobar registros con ejecución real; hash no es anonimización |
+| Cinco escenarios | PARCIAL | `matriz_pruebas.md`, JSONL sintético | Rutas reales y continuación CP-03 con proveedor real |
+| Instalación limpia | NO VERIFICABLE hasta completar el ensayo | entorno independiente en preparación | Registrar resultado completo |
+| Informe, diagrama y defensa | COMPLETO como documentación | informe, arquitectura y guion | Ensayar defensa real |
+| Historial y etiqueta | COMPLETO para ascendencia local | `git merge-base`, `git rev-parse` | Auditoría de secretos no exhaustiva |
+| Seguridad para publicación | NO VERIFICABLE | búsqueda de patrones parcial | Revisión humana de datos, secretos y binarios |
