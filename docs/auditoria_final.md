@@ -59,3 +59,17 @@ Se creó `.venv-auditoria` vacío y se instalaron las dependencias desde el arch
 El 8 de diciembre de 2026, los cinco casos se ejecutaron con OpenAI real y entradas sintéticas. CP-01 y la continuación de CP-03 usaron el pipeline original; CP-02 consultó métricas reales; CP-03 y CP-04 no ejecutaron herramientas; CP-05 inyectó únicamente el fallo de la herramienta. La [matriz actualizada](matriz_pruebas.md) y [registros reales](evidencias/escenarios_reales.jsonl) sustituyen las menciones anteriores que indicaban que faltaba la llamada real. El clasificador respondió normalmente después de CP-05. La regresión final fue de 63 aprobadas y 2 omitidas. Sigue pendiente la comprobación visual y la instalación desde un clon nuevo con el archivo final.
 
 La interfaz se comprobó visualmente en escritorio y móvil emulado; en móvil se realizó además una solicitud real con predicción y trazabilidad. [Evidencia](evidencias/interfaz-visual.md). La instalación desde un clon nuevo sigue pendiente hasta completar la prueba correspondiente.
+
+## Matriz actual de cierre
+
+| Requisito | Estado | Evidencia y límite |
+|---|---|---|
+| Caso de uso e integración web | Completo para el entorno probado | Endpoint y frontend; `evidencias/interfaz-visual.md` registra escritorio y móvil emulado |
+| Predicción original y probabilidades | Completo para el entorno probado | CP-01 y continuación de CP-03 en `evidencias/escenarios_reales.jsonl` |
+| Decisión de LLM y patrones | Completo para los escenarios probados | Rutas seleccionadas por OpenAI real, herramientas y especialistas registrados en la matriz |
+| Validaciones y control de errores | Completo para los casos probados | 63 pruebas aprobadas, error inyectado en CP-05 y recuperación del clasificador |
+| Cinco casos | Completo con límites declarados | LLM real en todos; el fallo de herramienta de CP-05 es inyectado |
+| Instalación desde clon nuevo | En verificación | Se está ensayando una instalación independiente a partir de un clon del commit final |
+| Documentación y defensa | Completo como material | Informe, diagramas y guion; falta ensayo personal del estudiante |
+| Historial original | Completo para ascendencia local | Etiqueta y commit base conservados |
+| Seguridad para publicar | Revisión parcial | `.env` excluido y búsqueda de patrones sin coincidencias; no garantiza ausencia de datos sensibles en binarios |
